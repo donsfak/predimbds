@@ -37,6 +37,9 @@ class Fleur(BaseModel):
 def health():
     return {"status": "ok", "version": APP_VERSION}
 
+@app.get("/version")
+def version():
+    return {"version": APP_VERSION}
 
 @app.post("/predict")
 def predict(fleur: Fleur):
