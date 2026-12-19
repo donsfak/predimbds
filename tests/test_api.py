@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import APP_VERSION, app
 
 client = TestClient(app)
 SETOSA = {
@@ -26,3 +26,8 @@ def test_predict_setosa():
 def test_predict_donnee_invalide():
     r = client.post("/predict", json={**SETOSA, "sepal_length": -1})
     assert r.status_code == 422
+
+def test_version():
+    r = client.get("/version")
+    assert r.status_code == 200
+    assert r.json() == {"version": APP_VERSION}
